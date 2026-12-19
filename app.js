@@ -39,6 +39,8 @@ const T = {
     share: 'Partager Blady', reset: 'Tout effacer', resetQ: 'Effacer toutes tes listes et réglages ?', about: 'À propos', aboutT: 'Blady fonctionne sans compte : tes listes restent sur ton téléphone. Les infos douane viennent des sites officiels et de la presse ; vérifie toujours avant de partir.', privacy: 'Confidentialité', saved: 'Enregistré', back: 'Retour', approx: 'approximatif',
     timeline: 'Ton calendrier', tl: [[90, 'Réserve ton bateau ou ton avion'], [60, 'Vérifie la date de validité des passeports de toute la famille'], [30, 'Assurance auto (carte verte) et assistance rapatriement'], [21, 'Fais tes démarches douane en ligne'], [14, 'Révision de la voiture et achat des cadeaux'], [7, 'Pèse les valises et prépare un peu de liquide'], [2, 'Imprime les billets et fais des photocopies des papiers'], [1, 'Charge le téléphone et dors bien !']],
     jm: 'J-{n}', onDate: 'le {d}',
+    myTrip: 'Mon voyage', flightNo: 'Numéro de vol', flightPh: 'Ex. : TU 721', airport: 'Aéroport de départ', ferryCo: 'Compagnie de ferry', booking: 'Référence de réservation', bookingPh: 'Facultatif', noTrip: 'Ajoute ton numéro de vol ou ta compagnie de ferry pour suivre ton voyage en direct.', addTrip: 'Ajouter mon vol ou mon ferry',
+    liveStatus: 'Statut, terminal et porte en direct', depBoard: 'Écran des départs de l\'aéroport', ferryInfo: 'Infos et horaires de la compagnie', flightTip: 'Le comptoir d\'enregistrement s\'affiche en général quelques heures avant le vol, et la porte d\'embarquement environ une heure avant. Vérifie la veille et le jour du départ.', ferryTip: 'En cas de changement, la compagnie prévient par SMS ou mail : vérifie que ton numéro et ton mail sont bons sur ta réservation.', checkReminder: 'Vérifie ton voyage aujourd\'hui',
     DEF: {
       tickets: 'Billets d\'avion ou de bateau', copies: 'Photocopies des papiers (et photos sur le téléphone)', assist: 'Assurance assistance et rapatriement', bank: 'Carte bancaire : prévenir la banque du voyage', ordo: 'Ordonnances et médicaments',
       permis: 'Permis de conduire', cg: 'Carte grise originale', verte: 'Carte verte de l\'assurance auto', procu: 'Procuration si la voiture n\'est pas à ton nom',
@@ -68,6 +70,8 @@ const T = {
     share: 'شارك بلادي', reset: 'مسح الكل', resetQ: 'مسح كل القوائم والإعدادات؟', about: 'حول التطبيق', aboutT: 'بلادي يخدم بدون حساب: قوائمك تبقى في هاتفك. معلومات الديوانة من المواقع الرسمية والصحافة؛ تأكد دائماً قبل السفر.', privacy: 'الخصوصية', saved: 'تم الحفظ', back: 'رجوع', approx: 'تقريبي',
     timeline: 'رزنامتك', tl: [[90, 'احجز الباخرة أو الطائرة'], [60, 'تأكد من صلاحية جوازات سفر كل العائلة'], [30, 'تأمين السيارة (البطاقة الخضراء) وتأمين المساعدة'], [21, 'قم بإجراءات الديوانة على الإنترنت'], [14, 'صيانة السيارة وشراء الهدايا'], [7, 'وزّن الحقائب وحضّر شوية فلوس نقداً'], [2, 'اطبع التذاكر وصوّر نسخ من الأوراق'], [1, 'اشحن الهاتف ونام مليح!']],
     jm: 'ي-{n}', onDate: '{d}',
+    myTrip: 'رحلتي', flightNo: 'رقم الرحلة', flightPh: 'مثال: TU 721', airport: 'مطار الانطلاق', ferryCo: 'شركة الباخرة', booking: 'مرجع الحجز', bookingPh: 'اختياري', noTrip: 'أضف رقم رحلتك أو شركة الباخرة لمتابعة سفرك مباشرة.', addTrip: 'أضف رحلتي',
+    liveStatus: 'الحالة والمحطة والبوابة مباشرة', depBoard: 'شاشة المغادرة في المطار', ferryInfo: 'معلومات ومواعيد الشركة', flightTip: 'شباك التسجيل يظهر عادة قبل الرحلة ببضع ساعات، وبوابة الركوب قبل حوالي ساعة. تأكد ليلة السفر ويوم السفر.', ferryTip: 'في حال وجود تغيير، الشركة تعلمك بإرسالية أو بريد: تأكد أن رقمك وبريدك صحيحان في الحجز.', checkReminder: 'تأكد من رحلتك اليوم',
     DEF: {
       tickets: 'تذاكر الطائرة أو الباخرة', copies: 'نسخ من الأوراق (وصور في الهاتف)', assist: 'تأمين المساعدة والإعادة إلى الوطن', bank: 'البطاقة البنكية: أعلم البنك بالسفر', ordo: 'الوصفات الطبية والأدوية',
       permis: 'رخصة السياقة', cg: 'البطاقة الرمادية الأصلية', verte: 'البطاقة الخضراء لتأمين السيارة', procu: 'توكيل إذا السيارة ليست باسمك',
@@ -179,6 +183,35 @@ function vOnboard() {
   </div>`;
 }
 
+
+const AIRPORTS = ['Paris-Charles de Gaulle', 'Paris-Orly', 'Beauvais', 'Lyon', 'Marseille', 'Nice', 'Toulouse', 'Bordeaux', 'Nantes', 'Lille', 'Montpellier', 'Mulhouse (Bâle-Mulhouse)', 'Strasbourg', 'Rennes', 'Bruxelles', 'Genève'];
+const FERRY_CO = { 'CTN': 'https://www.ctn.com.tn', 'Corsica Linea': 'https://www.corsicalinea.com', 'GNV': 'https://www.gnv.it', 'Grimaldi Lines': 'https://www.grimaldi-lines.com', 'Algérie Ferries': 'https://www.algerieferries.dz', 'La Méridionale': 'https://www.lameridionale.fr', 'Baleària': 'https://www.balearia.com', 'AML (Africa Morocco Link)': 'https://www.aml.ma', 'FRS': 'https://www.frs.es', 'Trasmed': 'https://www.trasmed.com' };
+const fno = () => String(S.flight || '').toUpperCase().replace(/\s+/g, '');
+const hasTrip = () => S.mode === 'avion' ? !!fno() : !!S.ferryCo;
+function tripLinks() {
+  if (S.mode === 'avion') {
+    const f = fno(); const d = depDate();
+    const q = encodeURIComponent(`${f} vol statut${d ? ' ' + d.toLocaleDateString('fr-FR') : ''}`);
+    const out = [[t('liveStatus'), 'https://www.google.com/search?q=' + q, 'plane']];
+    if (S.airport) out.push([t('depBoard') + ' · ' + S.airport, 'https://www.google.com/search?q=' + encodeURIComponent('départs en direct aéroport ' + S.airport), 'globe']);
+    return out;
+  }
+  return S.ferryCo && FERRY_CO[S.ferryCo] ? [[t('ferryInfo') + ' · ' + S.ferryCo, FERRY_CO[S.ferryCo], 'ship']] : [];
+}
+function tripCard(full) {
+  const dd = depDate(), now = new Date();
+  if (!hasTrip()) return full ? '' : `<a class="row" href="#/trajet" style="margin-top:12px"><span class="badge">${ic(S.mode === 'avion' ? 'plane' : 'ship', 20, '#0B4F5C')}</span><span class="grow"><b style="font-size:14px">${esc(t('addTrip'))}</b><span class="small" style="display:block">${esc(t('noTrip'))}</span></span>${ic('chev', 18, '#5A6E72', 2.2, 'chev')}</a>`;
+  const soon = dd && dayDiff(dd, now) >= 0 && dayDiff(dd, now) <= 1;
+  const title = S.mode === 'avion' ? fno().replace(/^([A-Z0-9]{2})(\d)/, '$1 $2') : S.ferryCo;
+  const sub = [S.mode === 'avion' ? S.airport : (S.port || ''), dd ? fdate(dd, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + S.depT : '', S.booking ? '#' + S.booking : ''].filter(Boolean).join(' · ');
+  return `<div class="card" style="margin-top:12px;${soon ? 'border-color:#E0663A' : ''}">
+    <div style="display:flex;align-items:center;gap:12px"><span class="badge" style="background:var(--teal)">${ic(S.mode === 'avion' ? 'plane' : 'ship', 20, '#F2B48C')}</span><span class="grow"><span class="small">${esc(t('myTrip'))}</span><b class="h" style="display:block;font-size:20px" dir="ltr">${esc(title)}</b></span>${full ? '' : `<a href="#/trajet" class="small" style="font-weight:600">${esc(t('change'))}</a>`}</div>
+    ${sub ? `<p class="small" style="margin:8px 0 0">${esc(sub)}</p>` : ''}
+    ${soon ? `<p style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--coral)">${esc(t('checkReminder'))}</p>` : ''}
+    <div class="links">${tripLinks().map(([n, u, i]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${ic(i, 18)}<span class="grow">${esc(n)}</span>${ic('chev', 16, '#5A6E72', 2.2, 'chev')}</a>`).join('')}</div>
+    <p class="small" style="margin:10px 0 0;line-height:1.5">${esc(S.mode === 'avion' ? t('flightTip') : t('ferryTip'))}</p></div>`;
+}
+
 function vHome() {
   const c = C(), dd = depDate(), now = new Date(), pr = progress(), rd = retDate();
   let title = t('noDate'), sub = '';
@@ -204,12 +237,13 @@ function vHome() {
   </div>
   <div class="wrap">
     ${nextTl ? `<a class="row" href="#/calendrier" style="margin-top:16px"><span class="badge" style="background:#FBE7DA;color:var(--coral)">${esc(t('jm', { n: nextTl.o }))}</span><span class="grow"><b style="font-size:14px">${esc(t('next'))}</b><span class="small" style="display:block">${esc(nextTl.x)}</span></span>${ic('chev', 18, '#5A6E72', 2.2, 'chev')}</a>` : ''}
+    ${tripCard(false)}
     <div class="sec"><h2 class="h">${esc(t('yourTrip'))}</h2><a href="#/valise" style="font-size:13px;font-weight:600;text-decoration:none">${esc(t('seeAll'))}</a></div>
     <div class="grid2">
       <a class="tile dark" href="#/valise/valise">${ic('bag', 26, '#F2B48C')}<span><b>${esc(t('suitcase'))}</b><span>${nf(kg + gkg, 1)} / ${nf(S.allow * S.bags.length)} ${esc(t('kg'))}</span></span></a>
       <a class="tile" href="#/valise/papiers">${ic('doc', 26, '#0B4F5C')}<span><b>${esc(t('papers'))}</b><span>${esc(t('papersOf', { a: papD, b: pap.length }))}</span></span></a>
       <a class="tile" href="#/douane">${ic('shield', 26, '#0B4F5C')}<span><b>${esc(t('customs'))}</b><span>${esc(t('rulesOf'))}</span></span></a>
-      <a class="tile peach" href="#/trajet">${ic(S.mode === 'ferry' ? 'ship' : 'plane', 26, '#10262B')}<span><b>${esc(S.mode === 'ferry' ? t('ferry') : t('plane'))}</b><span>${esc(S.port || (S.mode === 'ferry' ? c.ferries[0].r.split(' ')[0] : '—'))}</span></span></a>
+      <a class="tile peach" href="#/trajet">${ic(S.mode === 'ferry' ? 'ship' : 'plane', 26, '#10262B')}<span><b>${esc(S.mode === 'ferry' ? t('ferry') : t('plane'))}</b><span>${esc(S.mode === 'ferry' ? (S.ferryCo || S.port || c.ports[0][0]) : (fno() || '—'))}</span></span></a>
     </div>
     <div class="stack" style="margin-top:12px">
       <a class="row" href="#/argent"><span class="badge">${esc(c.curShort[L()])}</span><span class="grow"><b style="font-size:14px">${rf ? `100 € ≈ ${nf(rf.r * 100, 0)} ${esc(c.curShort[L()])}` : esc(t('conv'))}</b><span class="small" style="display:block">${esc(t('convSub'))}</span></span>${ic('chev', 18, '#5A6E72', 2.2, 'chev')}</a>
@@ -273,6 +307,12 @@ function vTrajet() {
   const mapQ = encodeURIComponent('Port de ' + port.replace(/ \(.*\)/, ''));
   return head(t('tripT'), '#/') + `<div class="wrap">
   <div class="seg" style="margin-top:14px" role="group" aria-label="${esc(t('modeL'))}"><button type="button" data-mode="ferry" aria-pressed="${S.mode === 'ferry'}">${esc(t('modeFerry'))}</button><button type="button" data-mode="avion" aria-pressed="${S.mode === 'avion'}">${esc(t('modePlane'))}</button></div>
+  <div class="sec"><h2 class="h">${esc(t('myTrip'))}</h2></div>
+  <div class="card stack">${S.mode === 'avion' ? `<label class="field">${esc(t('flightNo'))}<input type="text" data-set="flight" value="${esc(S.flight || '')}" placeholder="${esc(t('flightPh'))}" maxlength="10" autocapitalize="characters" dir="ltr"></label>
+  <label class="field">${esc(t('airport'))}<select data-set="airport"><option value="">—</option>${AIRPORTS.map(x => `<option ${x === S.airport ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : `<label class="field">${esc(t('ferryCo'))}<select data-set="ferryCo"><option value="">—</option>${Object.keys(FERRY_CO).map(x => `<option ${x === S.ferryCo ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`}
+  <label class="field">${esc(t('booking'))}<input type="text" data-set="booking" value="${esc(S.booking || '')}" placeholder="${esc(t('bookingPh'))}" maxlength="20" dir="ltr"></label>
+  <a class="btn ghost" href="#/reglages/date" style="text-decoration:none;white-space:normal;text-align:center;padding:10px 14px">${esc(t('depDate'))} : ${depDate() ? esc(fdate(depDate(), { day: 'numeric', month: 'long', year: 'numeric' })) + ' · ' + esc(S.depT) : '—'}</a></div>
+  ${tripCard(true)}
   ${S.mode === 'ferry' ? `
   <div class="sec"><h2 class="h">${esc(t('roadTo'))}</h2></div>
   <div class="card stack"><label class="field">${esc(t('portL'))}<select id="portSel">${c.ports.map(p => `<option ${p[0] === port ? 'selected' : ''}>${esc(p[0])}</option>`).join('')}</select></label>
@@ -412,7 +452,7 @@ document.addEventListener('change', e => {
   if (el.id === 'portSel') { S.port = el.value; save(); render(); return; }
   if (el.id === 'allowIn') { S.allow = Math.min(50, Math.max(1, parseInt(el.value) || 23)); save(); toast(t('saved')); return; }
   if (el.id === 'myRate') { S.myRate[S.cc] = el.value; save(); render(); return; }
-  if (d.set) { let v = el.value; if (d.set === 'allow') v = Math.min(50, Math.max(1, parseInt(v) || 23)); if (d.set === 'city') v = v.trim(); S[d.set] = v; save(); toast(t('saved')); if (d.set === 'port' || d.set === 'allow') render(); return; }
+  if (d.set) { let v = el.value; if (d.set === 'allow') v = Math.min(50, Math.max(1, parseInt(v) || 23)); if (d.set === 'city') v = v.trim(); S[d.set] = v; save(); toast(t('saved')); if (['port', 'allow', 'flight', 'airport', 'ferryCo', 'booking'].includes(d.set)) render(); return; }
 });
 document.addEventListener('input', e => { if (e.target.id === 'cvA') convCalc(); });
 document.addEventListener('submit', e => {

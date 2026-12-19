@@ -19,7 +19,7 @@ const C = () => D.countries[S.cc] || null;
 /* ---------- textes ---------- */
 const T = {
   fr: {
-    tagline: 'Prépare ton retour au bled', where: 'Tu rentres où cet été ?', whereSub: 'Douane, papiers, ferry et monnaie s\'adaptent à ton pays.', go: 'C\'est parti',
+    tagline: 'Prépare ton retour au bled', where: 'C\'est où ta prochaine destination ?', whereSub: 'Douane, papiers, ferry et monnaie s\'adaptent à ton pays.', go: 'C\'est parti',
     home: 'Accueil', bag: 'Valise', customs: 'Douane', trip: 'Trajet', settings: 'Réglages',
     days: 'jours', hours: 'heures', min: 'min', ready: 'prêts', prep: 'Préparatifs : {p} % terminés',
     left: 'Plus que {n} jours\navant le bled', left1: 'Plus qu\'un jour\navant le bled', today: 'C\'est le grand jour !\nBon voyage', there: 'Bon séjour\nau bled', noDate: 'Quand pars-tu\nau bled ?', setDate: 'Ajouter ma date de départ', depart: 'Départ', to: '→',
@@ -32,7 +32,7 @@ const T = {
     customsT: 'Douane et argent', leaveFr: 'En quittant la France', arriving: 'En arrivant · {c}', officialLinks: 'Sites officiels', checkOfficial: 'Les règles changent souvent : vérifie toujours sur le site officiel avant de partir.',
     tripT: 'Mon trajet', ferries: 'Les ferries', roadTo: 'La route jusqu\'au port', roadKm: '≈ {k} km depuis Paris · environ {h} de route sans les pauses', mapsGo: 'Itinéraire vers le port', company: 'Compagnies', planeTips: 'En avion',
     planeT: ['Vérifie sur ton billet le poids autorisé en soute et en cabine.', 'Pèse tes valises la veille avec une balance de voyage.', 'Garde tes papiers, médicaments et chargeurs en cabine.'],
-    ferryT: ['Réserve tôt : l\'été, les traversées se remplissent vite et les prix montent.', 'Présente-toi au port à l\'heure limite écrite sur ton billet, pas plus tard.', 'Garde la carte grise et les passeports sur toi, pas dans la voiture.', 'Prends de l\'eau, à manger et une petite couverture pour la nuit à bord.'],
+    ferryT: ['Réserve tôt : en été et pendant les fêtes, les traversées se remplissent vite et les prix montent.', 'Présente-toi au port à l\'heure limite écrite sur ton billet, pas plus tard.', 'Garde la carte grise et les passeports sur toi, pas dans la voiture.', 'Prends de l\'eau, à manger et une petite couverture pour la nuit à bord.'],
     convT: 'Convertisseur', rate: 'Taux : 1 € = {r} {c}', rateDate: 'Taux du {d}', rateMine: 'Ton taux perso', rateMineSub: 'Laisse vide pour le taux officiel.', rateNone: 'Pas encore de taux : connecte-toi une fois, ou mets ton taux perso ci-dessous.', refresh: 'Mettre à jour le taux', rateOk: 'Taux mis à jour', rateFail: 'Pas de connexion : on garde le dernier taux', parallel: 'Le marché parallèle donne beaucoup plus de dinars que la banque : mets ton taux perso si tu changes au marché.', quick: 'Repères rapides',
     numT: 'Numéros utiles', emerg: 'Urgences · {c}', call: 'Appeler', consulate: 'Trouver mon consulat', myContacts: 'Mes contacts', cName: 'Nom (famille, assurance…)', cNum: 'Numéro', cAdd: 'Ajouter le contact', noContact: 'Ajoute les numéros importants : famille au bled, assistance de ton assurance, location de voiture…',
     setT: 'Réglages', country: 'Pays', change: 'Changer', language: 'Langue', depDate: 'Date de départ', depTime: 'Heure de départ', retDate: 'Date de retour', modeL: 'Je voyage en', modeFerry: 'Voiture + ferry', modePlane: 'Avion', portL: 'Port de départ', cityL: 'Ma ville au bled', cityPh: 'Ex. : Djerba', allowL: 'Franchise bagage (kg)', allowS: 'Le poids autorisé par bagage, écrit sur ton billet.',
@@ -48,7 +48,7 @@ const T = {
     }
   },
   ar: {
-    tagline: 'حضّر رجوعك للبلاد', where: 'وين راجع هالصيف؟', whereSub: 'الديوانة والأوراق والباخرة والعملة تتبدّل حسب بلادك.', go: 'يلا بينا',
+    tagline: 'حضّر رجوعك للبلاد', where: 'وين وجهتك الجاية؟', whereSub: 'الديوانة والأوراق والباخرة والعملة تتبدّل حسب بلادك.', go: 'يلا بينا',
     home: 'الرئيسية', bag: 'الحقيبة', customs: 'الديوانة', trip: 'الرحلة', settings: 'الإعدادات',
     days: 'يوم', hours: 'ساعة', min: 'دقيقة', ready: 'جاهز', prep: 'التحضيرات: {p}% مكتملة',
     left: 'باقي {n} يوم\nعلى البلاد', left1: 'باقي يوم واحد\nعلى البلاد', today: 'اليوم هو النهار الكبير!\nطريق السلامة', there: 'عطلة سعيدة\nفي البلاد', noDate: 'وقتاش مسافر\nللبلاد؟', setDate: 'أضف تاريخ السفر', depart: 'السفر', to: '←',
@@ -61,7 +61,7 @@ const T = {
     customsT: 'الديوانة والمال', leaveFr: 'عند الخروج من فرنسا', arriving: 'عند الوصول · {c}', officialLinks: 'المواقع الرسمية', checkOfficial: 'القوانين تتبدّل كثيراً: تأكد دائماً من الموقع الرسمي قبل السفر.',
     tripT: 'رحلتي', ferries: 'البواخر', roadTo: 'الطريق إلى الميناء', roadKm: '≈ {k} كم من باريس · حوالي {h} سياقة بدون استراحات', mapsGo: 'الطريق إلى الميناء', company: 'الشركات', planeTips: 'بالطائرة',
     planeT: ['تأكد من الوزن المسموح في التذكرة للحقيبة والكابينة.', 'وزّن حقائبك ليلة السفر بميزان صغير.', 'خلّي الأوراق والدواء والشواحن معك في الكابينة.'],
-    ferryT: ['احجز بكري: في الصيف البواخر تتعبى بسرعة والأسعار تطلع.', 'كن في الميناء قبل الوقت المكتوب في التذكرة.', 'خلّي البطاقة الرمادية وجوازات السفر معك وليس في السيارة.', 'خذ الماء والماكلة وغطاء صغير لليل في الباخرة.'],
+    ferryT: ['احجز بكري: في الصيف والأعياد البواخر تتعبى بسرعة والأسعار تطلع.', 'كن في الميناء قبل الوقت المكتوب في التذكرة.', 'خلّي البطاقة الرمادية وجوازات السفر معك وليس في السيارة.', 'خذ الماء والماكلة وغطاء صغير لليل في الباخرة.'],
     convT: 'محوّل العملة', rate: 'السعر: 1 € = {r} {c}', rateDate: 'سعر يوم {d}', rateMine: 'سعرك الخاص', rateMineSub: 'اتركه فارغاً للسعر الرسمي.', rateNone: 'لا يوجد سعر بعد: اتصل بالإنترنت مرة، أو ضع سعرك الخاص تحت.', refresh: 'تحديث السعر', rateOk: 'تم تحديث السعر', rateFail: 'لا يوجد اتصال: نحتفظ بآخر سعر', parallel: 'السوق الموازية تعطي دنانير أكثر بكثير من البنك: ضع سعرك الخاص إذا كنت تصرف في السوق.', quick: 'أمثلة سريعة',
     numT: 'أرقام مفيدة', emerg: 'الطوارئ · {c}', call: 'اتصل', consulate: 'ابحث عن قنصليتي', myContacts: 'أرقامي', cName: 'الاسم (العائلة، التأمين…)', cNum: 'الرقم', cAdd: 'أضف الرقم', noContact: 'أضف الأرقام المهمة: العائلة في البلاد، مساعدة التأمين، كراء السيارة…',
     setT: 'الإعدادات', country: 'البلد', change: 'تغيير', language: 'اللغة', depDate: 'تاريخ السفر', depTime: 'ساعة السفر', retDate: 'تاريخ الرجوع', modeL: 'أسافر بـ', modeFerry: 'سيارة + باخرة', modePlane: 'طائرة', portL: 'ميناء الانطلاق', cityL: 'مدينتي في البلاد', cityPh: 'مثال: جربة', allowL: 'وزن الحقيبة المسموح (كغ)', allowS: 'الوزن المسموح لكل حقيبة، مكتوب في التذكرة.',

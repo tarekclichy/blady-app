@@ -156,7 +156,12 @@ function route() { const h = (location.hash || '#/').replace(/^#\/?/, ''); const
 const go = h => { location.hash = h; };
 function head(title, backTo) { return `<div class="pagehead"><a class="back" href="${backTo || '#/'}" aria-label="${esc(t('back'))}">${ic('back', 20, 'currentColor', 2.2)}</a><h1 class="h">${esc(title)}</h1></div>`; }
 function applyLang() { document.documentElement.lang = L(); document.documentElement.dir = L() === 'ar' ? 'rtl' : 'ltr'; }
-const flag = (cc, big) => `<span class="flag ${D.countries[cc].flag}${big ? ' big' : ''}" aria-hidden="true"></span>`;
+const FLAGS = {
+  TN: '<svg viewBox="-60 -40 120 80" preserveAspectRatio="xMidYMid slice" fill="#e70013"><path d="M-60-40H60v80H-60z"/><circle fill="#fff" r="20"/><circle r="15"/><circle fill="#fff" cx="4" r="12"/><path d="M-5 0l16.281-5.29L1.22 8.56V-8.56L11.28 5.29z"/></svg>',
+  DZ: '<svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><path fill="#fff" d="M0 0h900v600H0z"/><path fill="#063" d="M0 0h450v600H0z"/><path fill="#d21034" d="M579.903811 225a150 150 0 1 0 0 150 120 120 0 1 1 0-150M585.676275 300 450 255.916106 533.852549 371.329239v-142.658277L450 344.083894z"/></svg>',
+  MA: w => `<svg viewBox="0 0 90000 60000" preserveAspectRatio="xMidYMid slice"><path fill="#c1272d" d="m0 0h90000v60000H0z"/><path fill="none" stroke="#006233" stroke-width="${w}" d="m45000 17308 7460 22960-19531-14190h24142L37540 40268z"/></svg>`
+};
+const flag = (cc, big) => `<span class="flag${big ? ' big' : ''}" aria-hidden="true">${cc === 'MA' ? FLAGS.MA(big ? 1426 : 2800) : FLAGS[cc]}</span>`;
 
 /* ---------- écrans ---------- */
 function vOnboard() {
